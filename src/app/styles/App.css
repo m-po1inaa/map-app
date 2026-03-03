@@ -4,6 +4,18 @@ body {
   overflow: hidden;
 }
 
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.error {
+  font-size: 25px;
+  font-weight: 600;
+}
+
 .header {
   display: flex;
   align-items: center;

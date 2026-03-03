@@ -12,6 +12,7 @@ import { useTransportQuery } from '../../entities/transport/model/queries';
 import { useDistrictsQuery } from '../../entities/districts/model/queries';
 import { useStreetsQuery } from '../../entities/streets/model/queries';
 import { useMapLayers } from '../../entities/map/model/layers';
+import { Spin } from "antd";
 
 
 const INITIAL_VIEW_STATE: MapViewState = {
@@ -51,10 +52,10 @@ export default function MapPage() {
     description?: string;
   }) => {
     const mapToTransport: Record<TransportFormType, TransportType> = {
-      metro: 'М',
+      metro: 'Метро',
       mcd: 'МЦД',
       mck: 'МЦК',
-      busTramStop: 'НГПТ',
+      busTramStop: 'Наземный транспорт',
     };
 
     const newPoint: PointFeature = {
@@ -69,7 +70,6 @@ export default function MapPage() {
         description: values.description,
       },
     };
-
     addCustomPoint(newPoint)
 
     setViewState(prev => ({
@@ -96,14 +96,31 @@ export default function MapPage() {
     [setViewState]
   );
 
+  const allQueries = [
+    metroQuery,
+    mcdQuery,
+    mckQuery,
+    busStopsQuery,
+    districtsQuery,
+    streetsQuery,
+  ];
+
+  const isLoading = allQueries.some(q => q.isLoading);
+  const error = allQueries.find(q => q.error)?.error;
+
   return (
-    <>
+    <div className="container">
       <Header onAddClick={() => setIsAddModalOpen(true)} />
-      <MapCanvas
-        viewState={viewState}
-        onViewStateChange={handleViewStateChange}
-        layers={layers}
-      />
+
+      {isLoading ? (<Spin description="Loading" />)
+        : error ? (<div className="error">Не удалось загрузить данные</div>) : (
+          <MapCanvas
+            viewState={viewState}
+            onViewStateChange={handleViewStateChange}
+            layers={layers}
+          />
+        )}
+
 
       <ObjectInfoModal
         object={selectedObject}
@@ -115,6 +132,6 @@ export default function MapPage() {
         onClose={() => setIsAddModalOpen(false)}
         onSubmit={handleAddPoint}
       />
-    </>
+    </div>
   )
 };

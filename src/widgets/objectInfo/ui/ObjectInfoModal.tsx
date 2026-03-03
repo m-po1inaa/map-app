@@ -17,13 +17,13 @@ export default function ObjectInfoModal({ object, onClose }: { object: GeoFeatur
           bordered
           size="small"
           style={{ overflow: 'auto', maxHeight: '80vh' }}>
-          {Object.entries(object.properties || {}).map(
-            ([key, value]) => (
+          {Object.entries(object.properties || {})
+            .filter(([_, value]) => value !== undefined && value !== null)
+            .map(([key, value]) => (
               <Descriptions.Item key={key} label={key}>
                 {String(value)}
               </Descriptions.Item>
-            )
-          )}
+            ))}
         </Descriptions>
       )}
     </Modal>

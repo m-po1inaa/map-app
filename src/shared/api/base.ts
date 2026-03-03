@@ -7,5 +7,5 @@ export async function apiFetch<T>(url: string): Promise<T> {
     throw new Error(`API error: ${response.status}`);
   }
 
-  return response.json();
+  return await response.json();
 }

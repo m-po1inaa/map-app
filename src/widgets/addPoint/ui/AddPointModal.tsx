@@ -58,10 +58,10 @@ export default function AddPointModal({
         >
           <Select
             options={[
-              { value: 'М', label: 'Метро' },
-              { value: 'МЦД', label: 'МЦД' },
-              { value: 'МЦК', label: 'МЦК' },
-              { value: 'НГПТ', label: 'Наземный транспорт' },
+              { value: 'metro', label: 'Метро' },
+              { value: 'mcd', label: 'МЦД' },
+              { value: 'mck', label: 'МЦК' },
+              { value: 'busTramStop', label: 'Наземный транспорт' },
             ]}
           />
         </Form.Item>

@@ -1,0 +1,13 @@
+import type { Feature, Point } from 'geojson';
+
+export type TransportType = 'М' | 'МЦД' | 'МЦК' | 'НГПТ';
+export type TransportFormType = 'metro' | 'mcd' | 'mck' | 'busTramStop';
+
+export type PointFeature = Feature<
+  Point,
+  {
+    name: string;
+    type: TransportType;
+    description?: string;
+  }
+>;
